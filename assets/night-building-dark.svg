@@ -1,7 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 332 1000 146" width="1000" height="146" role="img" aria-labelledby="night-building-title night-building-description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 180 1120 360" width="1120" height="360" role="img" aria-labelledby="night-building-title night-building-description">
   <title id="night-building-title">夜色中的一层走廊</title>
   <desc id="night-building-description">从远处略向上望去，深棕色楼体围住细长的暖光走廊，玻璃门略偏左，前方实体栏板遮住门的下部，栏板上是细栏杆。</desc>
   <defs>
+    <linearGradient id="night-facade-wall" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="1000" y2="0">
+      <stop offset="0" stop-color="#171512"/>
+      <stop offset=".1207" stop-color="#181512"/>
+      <stop offset=".1208" stop-color="#100e0c"/>
+      <stop offset=".1226" stop-color="#141210"/>
+      <stop offset="1" stop-color="#141210"/>
+    </linearGradient>
+    <linearGradient id="night-fade-y" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset=".28" stop-color="#fff"/>
+      <stop offset=".80" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="night-fade-x" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset=".06" stop-color="#fff"/>
+      <stop offset=".935" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="night-mask-y" maskContentUnits="objectBoundingBox">
+      <rect x="0" y="0" width="1" height="1" fill="url(#night-fade-y)"/>
+    </mask>
+    <mask id="night-mask-x" maskContentUnits="objectBoundingBox">
+      <rect x="0" y="0" width="1" height="1" fill="url(#night-fade-x)"/>
+    </mask>
     <linearGradient id="night-rear-wall" x1="0" y1="0" x2="0" y2="1">
       <stop stop-color="#6e3c2c"/>
       <stop offset=".48" stop-color="#7a4432"/>
@@ -104,6 +129,15 @@
     </clipPath>
   </defs>
 
+  <!-- Night sky and building facade with soft 4-sided edge fade into GitHub's background. -->
+  <g mask="url(#night-mask-y)">
+    <g mask="url(#night-mask-x)">
+      <rect x="-60" y="180" width="1120" height="360" fill="#070808"/>
+      <polygon points="-60,180 988,180 988,375 883,403 883,461 977,463 977,540 -60,540" fill="url(#night-facade-wall)"/>
+    </g>
+  </g>
+
+  <!-- Illuminated corridor kept sharp at full opacity. -->
   <g clip-path="url(#night-opening-clip)">
     <g id="night-story-surfaces">
       <g filter="url(#night-wall-texture)">
