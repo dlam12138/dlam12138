@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 0 1160 585" width="1160" height="585" role="img" aria-labelledby="night-building-title night-building-description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 332 1000 146" width="1000" height="146" role="img" aria-labelledby="night-building-title night-building-description">
   <title id="night-building-title">夜色中的一层走廊</title>
   <desc id="night-building-description">从远处略向上望去，深棕色楼体围住细长的暖光走廊，玻璃门略偏左，前方实体栏板遮住门的下部，栏板上是细栏杆。</desc>
   <defs>
-    <linearGradient id="night-facade-wall" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="1000" y2="0">
-      <stop offset="0" stop-color="#171512"/>
-      <stop offset=".1370" stop-color="#181512"/>
-      <stop offset=".1371" stop-color="#100e0c"/>
-      <stop offset=".1389" stop-color="#141210"/>
-      <stop offset="1" stop-color="#141210"/>
-    </linearGradient>
     <linearGradient id="night-rear-wall" x1="0" y1="0" x2="0" y2="1">
       <stop stop-color="#6e3c2c"/>
       <stop offset=".48" stop-color="#7a4432"/>
@@ -91,7 +84,6 @@
     <filter id="night-soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="1.25"/>
     </filter>
-    <!-- Keep concrete grain on the walls; structural edges stay unfiltered. -->
     <filter id="night-wall-texture" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" seed="19" stitchTiles="stitch" result="noise"/>
       <feColorMatrix in="noise" type="saturate" values="0" result="mono-noise"/>
@@ -112,16 +104,8 @@
     </clipPath>
   </defs>
 
-  <!-- Night sky behind the right silhouette of the building. -->
-  <rect x="-80" y="0" width="1160" height="585" fill="#070808"/>
-
-  <!-- Building facade silhouette with left corner plane. -->
-  <polygon points="-80,0 988,0 988,375 883,403 883,461 977,463 977,585 -80,585" fill="url(#night-facade-wall)"/>
-
-  <!-- Illuminated corridor story. -->
   <g clip-path="url(#night-opening-clip)">
     <g id="night-story-surfaces">
-      <!-- Rear wall, and its short return at the left corner. -->
       <g filter="url(#night-wall-texture)">
         <path d="M7 364 68 357 68 443 7 453Z" fill="url(#night-rear-return)"/>
         <path d="M68 357 870 381 870 458 68 443Z" fill="url(#night-rear-wall)"/>
@@ -133,13 +117,11 @@
           <path d="M187 360 225 361 244 459 201 459Z" fill="#4c2318" opacity=".25"/>
           <path d="M636 374 674 375 704 460 653 459Z" fill="#502419" opacity=".5"/>
         </g>
-        <!-- Shadow of the projecting ceiling on the recessed right end. -->
         <path d="M815 380 871 382 876 421 850 398Z" fill="#170f0c" opacity=".8" filter="url(#night-wall-blur)"/>
         <path d="M831 381 870 382 870 458 852 458 846 400Z" fill="#24140f" opacity=".3" filter="url(#night-wall-blur)"/>
         <path d="M867 395 883 403 883 463 867 458Z" fill="#17110d" opacity=".96"/>
       </g>
 
-      <!-- A dark metal double door: transom, mullions and uneven reflections. -->
       <path d="M390 371 518 375 518 468 389 464Z" fill="#291b14" opacity=".55" filter="url(#night-soft-shadow)"/>
       <path d="M394 374 514 378 514 467 394 463Z" fill="#1b1a16"/>
       <path d="M400 381 444 382 444 402 400 401Z" fill="#2d3a37"/>
@@ -157,7 +139,6 @@
       <ellipse cx="409" cy="386" rx="11" ry="5" fill="url(#night-small-bloom)"/>
       <path d="m402 384 12 .2-.3 2.2-11.7-.3Z" fill="#c8e6df" opacity=".88" filter="url(#night-light-core)"/>
 
-      <!-- Underside and lip of the overhanging concrete floor. -->
       <path d="M7 355 67 347 988 375 908 392 855 383 69 362 7 372Z" fill="url(#night-soffit)"/>
       <g clip-path="url(#night-soffit-clip)">
         <ellipse cx="131" cy="355" rx="111" ry="10" fill="url(#night-warm-bloom)"/>
@@ -169,7 +150,6 @@
       <path d="M855 382 907 389 958 379 927 379 900 384Z" fill="#1b140f"/>
       <path d="M850 381 901 386 943 379" fill="none" stroke="#9a6543" stroke-opacity=".24" stroke-width="1"/>
 
-      <!-- Four separate small sources, with shallow elliptical ceiling bloom. -->
       <g>
         <ellipse cx="125" cy="355" rx="56" ry="5.8" fill="url(#night-warm-bloom)" filter="url(#night-light-blur)"/>
         <path d="M87 353.5 Q123 351.5 162 355.9 Q124 357.4 87 355.2Z" fill="#ffe0bf" opacity=".92" filter="url(#night-light-core)"/>
@@ -188,7 +168,6 @@
       </g>
     </g>
 
-    <!-- Equally spaced supports follow the handrail and parapet perspective. -->
     <g fill="none" stroke="url(#night-rail-paint)" stroke-linejoin="round">
       <path d="M8 439 72 429 953 451" stroke-width="2"/>
       <path d="M9 441 73 431 952 453" stroke="#976141" stroke-opacity=".34" stroke-width=".8"/>
@@ -207,7 +186,6 @@
       <path d="M953.00 451.00V460.50" stroke-width="1.65"/>
     </g>
 
-    <!-- The parapet cap catches light; its unlit face merges into the wall. -->
     <path d="M5 451 73 442 977 461 977 463 73 444 5 453Z" fill="url(#night-parapet-top)"/>
     <path d="M5 453 73 444 977 463" fill="none" stroke="#32251d" stroke-opacity=".6" stroke-width=".7"/>
   </g>
